@@ -2,408 +2,901 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071326">
 
-  <meta name="description" content="Portfolio of Nithish Karthick K S, ECE student interested in AI, Robotics and technology.">
+<title>Nithish Karthick K S | Portfolio</title>
 
-  <meta name="theme-color" content="#071326">
+<meta name="description" content="Nithish Karthick K S - Electronics and Communication Engineering student interested in AI, Robotics and emerging technologies.">
 
-  <title>Nithish Karthick K S | Portfolio</title>
+<style>
+/* ===== GLOBAL STYLES ===== */
 
-  <link rel="icon" href="assets/nk.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css">
+:root {
+  --bg: #071326;
+  --card: #0d1d35;
+  --blue: #168cff;
+  --cyan: #00d4ff;
+  --white: #f4f8ff;
+  --muted: #a5b4c9;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--white);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(1100px, 90%);
+  margin: auto;
+}
+
+.gradient {
+  background: linear-gradient(90deg, #168cff, #00d4ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.section {
+  padding: 100px 0;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+h2 {
+  font-size: clamp(30px, 5vw, 45px);
+  margin-bottom: 20px;
+}
+
+/* ===== MATRIX BACKGROUND ===== */
+
+.matrix {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(22,140,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22,140,255,.035) 1px, transparent 1px);
+  background-size: 45px 45px;
+}
+
+/* ===== NAVIGATION ===== */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(7,19,38,.95);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(22,140,255,.2);
+}
+
+.navbar {
+  width: min(1150px, 90%);
+  margin: auto;
+  min-height: 75px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: var(--cyan);
+  text-shadow: 0 0 15px var(--blue);
+}
+
+nav {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+nav a {
+  color: var(--muted);
+  font-size: 14px;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: var(--cyan);
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  color: white;
+  border: none;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+/* ===== HERO ===== */
+
+.hero {
+  min-height: 690px;
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  gap: 60px;
+  align-items: center;
+  padding-top: 65px;
+  padding-bottom: 65px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--cyan);
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #00e6a0;
+  box-shadow: 0 0 12px #00e6a0;
+}
+
+.hero h1 {
+  font-size: clamp(43px, 6vw, 72px);
+  line-height: 1.12;
+  margin-bottom: 25px;
+}
+
+.hero h2 {
+  font-size: 22px;
+  color: var(--cyan);
+  text-shadow: 0 0 15px rgba(0,212,255,.5);
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 600px;
+  margin-bottom: 30px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 24px;
+  border-radius: 7px;
+  font-weight: bold;
+  transition: .3s;
+}
+
+.primary {
+  background: linear-gradient(90deg, #087cf0, #00bfff);
+  color: white;
+  box-shadow: 0 0 20px rgba(0,140,255,.25);
+}
+
+.primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 30px rgba(0,140,255,.5);
+}
+
+.secondary {
+  border: 1px solid var(--blue);
+  color: var(--cyan);
+}
+
+.secondary:hover {
+  background: rgba(22,140,255,.15);
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.socials a:hover {
+  color: var(--cyan);
+}
+
+/* ===== PROFILE ===== */
+
+.profile {
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.photo {
+  width: 290px;
+  height: 350px;
+  border: 2px solid var(--blue);
+  border-radius: 25px;
+  background: linear-gradient(145deg, #102d50, #071326);
+  box-shadow: 0 0 40px rgba(0,140,255,.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.initials {
+  font-size: 90px;
+  font-weight: 900;
+  color: var(--cyan);
+  text-shadow: 0 0 30px var(--blue);
+}
+
+.photo small {
+  color: var(--muted);
+}
+
+.profile-tag {
+  position: absolute;
+  background: #102d50;
+  border: 1px solid var(--blue);
+  color: var(--cyan);
+  padding: 9px 15px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.tag-one {
+  top: 20px;
+  right: -15px;
+}
+
+.tag-two {
+  bottom: 20px;
+  left: -15px;
+}
+
+/* ===== TICKER ===== */
+
+.ticker {
+  padding: 20px;
+  background: rgba(22,140,255,.08);
+  border-top: 1px solid rgba(22,140,255,.2);
+  border-bottom: 1px solid rgba(22,140,255,.2);
+  text-align: center;
+  color: var(--cyan);
+  letter-spacing: 4px;
+  font-weight: bold;
+  overflow: hidden;
+}
+
+/* ===== SECTION HEADINGS ===== */
+
+.subtitle {
+  color: var(--muted);
+  max-width: 650px;
+  margin-top: 10px;
+}
+
+/* ===== ABOUT CARDS ===== */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 40px;
+}
+
+.card {
+  background: var(--card);
+  padding: 30px;
+  border: 1px solid rgba(22,140,255,.18);
+  border-radius: 14px;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: var(--cyan);
+  box-shadow: 0 10px 35px rgba(0,140,255,.12);
+}
+
+.card-icon {
+  font-size: 32px;
+  color: var(--cyan);
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ===== MOTTO ===== */
+
+.quote {
+  padding: 65px 20px;
+  text-align: center;
+  background: linear-gradient(90deg, #0b2040, #0c3157);
+  border-top: 1px solid rgba(22,140,255,.2);
+  border-bottom: 1px solid rgba(22,140,255,.2);
+}
+
+.quote h2 {
+  font-size: clamp(23px, 4vw, 36px);
+  color: var(--cyan);
+}
+
+/* ===== SKILLS ===== */
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.skill {
+  padding: 12px 20px;
+  background: #102744;
+  border: 1px solid rgba(22,140,255,.3);
+  color: #d7eaff;
+  border-radius: 8px;
+  transition: .3s;
+}
+
+.skill:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  transform: translateY(-3px);
+}
+
+/* ===== PROJECT ===== */
+
+.project {
+  margin-top: 35px;
+  background: var(--card);
+  border: 1px solid rgba(22,140,255,.25);
+  border-radius: 15px;
+  padding: 35px;
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.project-art {
+  min-height: 220px;
+  border-radius: 12px;
+  background: radial-gradient(circle, #123e6d, #071326);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80px;
+  color: var(--cyan);
+}
+
+.project p {
+  color: var(--muted);
+  margin: 15px 0;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.project-tags span {
+  background: #102d50;
+  color: var(--cyan);
+  padding: 6px 12px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+/* ===== CONTACT ===== */
+
+.contact-box {
+  background: linear-gradient(120deg, #102744, #0a1c33);
+  padding: 40px;
+  border: 1px solid rgba(22,140,255,.3);
+  border-radius: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.contact-box p {
+  color: var(--muted);
+}
+
+/* ===== FOOTER ===== */
+
+footer {
+  border-top: 1px solid rgba(22,140,255,.2);
+  padding: 35px 5%;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+footer .logo {
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+/* ===== ANIMATION ===== */
+
+.reveal {
+  animation: appear .9s ease both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  50% { opacity: .4; }
+}
+
+.dot {
+  animation: pulse 1.5s infinite;
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+
+@media(max-width: 800px) {
+
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 55px;
+    padding-top: 75px;
+  }
+
+  .hero p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .buttons, .socials {
+    justify-content: center;
+  }
+
+  .profile {
+    margin: auto;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .project {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-box {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    right: 0;
+    background: #071326;
+    padding: 25px;
+    flex-direction: column;
+    border-bottom: 1px solid var(--blue);
+  }
+
+  nav.open {
+    display: flex;
+  }
+}
+
+@media(max-width: 400px) {
+  .photo {
+    width: 250px;
+    height: 300px;
+  }
+
+  .initials {
+    font-size: 70px;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+  }
+}
+
+</style>
 </head>
 
 <body>
 
-  <!-- Background Animation -->
-  <div class="matrix" aria-hidden="true"></div>
+<div class="matrix"></div>
 
-  <!-- Navigation -->
-  <header class="site-header">
+<!-- NAVIGATION -->
 
-    <a class="brand" href="index.html">
-      <span class="brand-mark">NK</span>
-      <span>NITHISH<span class="brand-blue">.DEV</span></span>
+<header>
+  <div class="navbar">
+
+    <a href="#home" class="logo">
+      NK <span>NITHISH.DEV</span>
     </a>
 
-    <button class="menu-toggle"
-      aria-label="Toggle navigation"
-      aria-expanded="false">
+    <button class="menu-btn" id="menuBtn"
+      aria-label="Toggle menu" aria-expanded="false">
       ☰
     </button>
 
-    <nav class="nav">
-      <a class="active" href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="projects.html">Projects</a>
-      <a href="certifications.html">Certifications</a>
-      <a href="contact.html" class="nav-cta">Contact</a>
+    <nav id="navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
     </nav>
 
-  </header>
+  </div>
+</header>
 
-  <main>
+<main>
 
-    <!-- Hero Section -->
-    <section class="hero container">
+<!-- HERO -->
 
-      <div class="hero-copy">
+<section class="hero container" id="home">
 
-        <p class="eyebrow">
-          <span class="pulse"></span>
-          FIRST-YEAR ECE STUDENT · COIMBATORE, INDIA
-        </p>
+  <div class="reveal">
 
-        <h1>
-          Hi, I'm
-          <span class="gradient-text">
-            Nithish<br>Karthick K S.
-          </span>
-        </h1>
+    <div class="status">
+      <span class="dot"></span>
+      FIRST-YEAR ECE STUDENT · COIMBATORE, INDIA
+    </div>
 
-        <h2 class="glow-line">
-          Exploring technology. Building ideas.
-        </h2>
+    <h1>
+      Hi, I'm<br>
+      <span class="gradient">Nithish Karthick K S.</span>
+    </h1>
 
-        <p class="lead">
-          An Electronics and Communication Engineering
-          student interested in Artificial Intelligence,
-          Robotics and emerging technologies.
-
-          Curious by nature, always learning, and excited
-          to turn ideas into practical projects.
-        </p>
-
-        <div class="hero-actions">
-
-          <a class="btn primary" href="projects.html">
-            Explore projects <span>↗</span>
-          </a>
-
-          <a class="btn secondary" href="contact.html">
-            Contact me
-          </a>
-
-        </div>
-
-        <div class="social-row">
-
-          <a href="https://www.linkedin.com/in/nithish-karthick-k-s-655536430/"
-             target="_blank" rel="noreferrer">
-            LinkedIn ↗
-          </a>
-
-          <a href="https://github.com/26ec204-art"
-             target="_blank" rel="noreferrer">
-            GitHub ↗
-          </a>
-
-          <a href="mailto:26ec204@kpriet.ac.in">
-            Email ↗
-          </a>
-
-        </div>
-
-      </div>
-
-      <!-- Profile Photo -->
-      <div class="hero-visual">
-
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-
-        <div class="photo-frame">
-
-          <div class="photo-placeholder">
-
-            <div class="avatar-icon">NK</div>
-
-            <span>PROFILE PHOTO</span>
-
-            <small>Photo coming soon</small>
-
-          </div>
-
-        </div>
-
-        <div class="float-tag tag-top">
-          &lt; ECE / AI / ROBOTICS &gt;
-        </div>
-
-        <div class="float-tag tag-bottom">
-          <span class="status-dot"></span>
-          Always learning
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- Moving Text -->
-    <section class="ticker">
-
-      <div>
-        LEARN <b>✦</b>
-        BUILD <b>✦</b>
-        EXPLORE <b>✦</b>
-        INNOVATE <b>✦</b>
-        LEARN <b>✦</b>
-        BUILD <b>✦</b>
-        EXPLORE <b>✦</b>
-        INNOVATE <b>✦</b>
-      </div>
-
-    </section>
-
-    <!-- Introduction -->
-    <section class="section container">
-
-      <div class="section-heading">
-
-        <p class="eyebrow">A QUICK INTRODUCTION</p>
-
-        <h2>
-          Curiosity into
-          <span class="gradient-text">creation.</span>
-        </h2>
-
-        <p class="section-sub">
-          A student journey shaped by experimentation,
-          collaboration and continuous learning.
-        </p>
-
-      </div>
-
-      <div class="info-grid">
-
-        <article class="info-card">
-
-          <span class="card-icon">⌘</span>
-
-          <h3>What I explore</h3>
-
-          <p>
-            Artificial Intelligence, robotics, electronics
-            and the technologies shaping tomorrow.
-          </p>
-
-        </article>
-
-        <article class="info-card">
-
-          <span class="card-icon">⚙</span>
-
-          <h3>What I build</h3>
-
-          <p>
-            Hands-on engineering projects, including
-            an Automatic Serving Robot.
-          </p>
-
-        </article>
-
-        <article class="info-card">
-
-          <span class="card-icon">↗</span>
-
-          <h3>How I grow</h3>
-
-          <p>
-            Through courses, practical challenges,
-            teamwork and sharing ideas.
-          </p>
-
-        </article>
-
-      </div>
-
-    </section>
-
-    <!-- Motto -->
-    <section class="quote-band">
-
-      <p>
-        “Dream big, learn continuously, create endlessly.”
-      </p>
-
-      <span>— Nithish Karthick K S</span>
-
-    </section>
-
-    <!-- Skills -->
-    <section class="section container">
-
-      <div class="section-heading">
-
-        <p class="eyebrow">CURRENT TOOLKIT</p>
-
-        <h2>
-          Skills I'm
-          <span class="gradient-text">developing.</span>
-        </h2>
-
-      </div>
-
-      <div class="skill-cloud">
-
-        <span>C Programming</span>
-        <span>Python</span>
-        <span>MATLAB</span>
-        <span>Git &amp; GitHub</span>
-        <span>Communication</span>
-        <span>Teamwork</span>
-        <span>Leadership</span>
-        <span>Creativity</span>
-        <span>Critical Thinking</span>
-        <span>Public Speaking</span>
-        <span>Quick Learning</span>
-
-      </div>
-
-      <p class="muted small-note">
-        Skill levels are not shown because proficiency
-        ratings have not been confirmed.
-      </p>
-
-      <a class="text-link" href="about.html">
-        More about me ↗
-      </a>
-
-    </section>
-
-    <!-- Projects -->
-    <section class="section container">
-
-      <div class="section-heading row-heading">
-
-        <div>
-
-          <p class="eyebrow">SELECTED WORK</p>
-
-          <h2>
-            Projects &amp;
-            <span class="gradient-text">experiments.</span>
-          </h2>
-
-        </div>
-
-        <a class="text-link" href="projects.html">
-          View all projects ↗
-        </a>
-
-      </div>
-
-      <article class="project-card featured-project">
-
-        <div class="project-art">
-
-          <div class="robot-orbit">⌁</div>
-
-          <span>ENGINEERING PROJECT / 01</span>
-
-        </div>
-
-        <div class="project-info">
-
-          <p class="eyebrow">ROBOTICS</p>
-
-          <h3>Automatic Serving Robot</h3>
-
-          <p>
-            A hands-on project exploring robotics and
-            automated serving. More technical details,
-            components and outcomes will be added
-            when confirmed.
-          </p>
-
-          <div class="tag-list">
-
-            <span>Robotics</span>
-            <span>Automation</span>
-            <span>Project Expo</span>
-
-          </div>
-
-          <a class="text-link" href="projects.html">
-            Project details ↗
-          </a>
-
-        </div>
-
-      </article>
-
-    </section>
-
-    <!-- Contact -->
-    <section class="section container">
-
-      <div class="section-heading">
-
-        <p class="eyebrow">KEEP IN TOUCH</p>
-
-        <h2>
-          Let's connect and
-          <span class="gradient-text">create.</span>
-        </h2>
-
-        <p class="section-sub">
-          Open to learning, collaboration and meaningful
-          conversations about technology.
-        </p>
-
-      </div>
-
-      <div class="contact-strip">
-
-        <div>
-
-          <span class="muted">
-            PROFESSIONAL EMAIL
-          </span>
-
-          <a href="mailto:26ec204@kpriet.ac.in">
-            26ec204@kpriet.ac.in
-          </a>
-
-        </div>
-
-        <a class="btn primary" href="contact.html">
-          Get in touch ↗
-        </a>
-
-      </div>
-
-    </section>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="footer">
-
-    <a class="brand" href="index.html">
-
-      <span class="brand-mark">NK</span>
-
-      <span>
-        NITHISH<span class="brand-blue">.DEV</span>
-      </span>
-
-    </a>
+    <h2>Exploring technology. Building ideas.</h2>
 
     <p>
-      Dream big. Learn continuously. Create endlessly.
+      An Electronics and Communication Engineering student
+      interested in Artificial Intelligence, Robotics and
+      emerging technologies. Curious by nature, always
+      learning, and excited to turn ideas into practical projects.
     </p>
 
-    <span>
-      © <span id="year"></span> Nithish Karthick K S
-    </span>
+    <div class="buttons">
 
-  </footer>
+      <a href="#projects" class="btn primary">
+        Explore Projects ↗
+      </a>
 
-  <!-- JavaScript -->
-  <script src="assets/script.js"></script>
+      <a href="#contact" class="btn secondary">
+        Contact Me
+      </a>
+
+    </div>
+
+    <div class="socials">
+
+      <a href="https://www.linkedin.com/in/nithish-karthick-k-s-655536430/"
+         target="_blank" rel="noopener">
+        LinkedIn ↗
+      </a>
+
+      <a href="https://github.com/26ec204-art"
+         target="_blank" rel="noopener">
+        GitHub ↗
+      </a>
+
+      <a href="mailto:26ec204@kpriet.ac.in">
+        Email ↗
+      </a>
+
+    </div>
+
+  </div>
+
+  <div class="profile reveal">
+
+    <div class="photo">
+
+      <div class="initials">NK</div>
+
+      <strong>PROFILE PHOTO</strong>
+
+      <small>Photo coming soon</small>
+
+    </div>
+
+    <div class="profile-tag tag-one">
+      ECE / AI / ROBOTICS
+    </div>
+
+    <div class="profile-tag tag-two">
+      ● Always Learning
+    </div>
+
+  </div>
+
+</section>
+
+<!-- TICKER -->
+
+<div class="ticker">
+  LEARN ✦ BUILD ✦ EXPLORE ✦ INNOVATE ✦ LEARN ✦ BUILD
+</div>
+
+<!-- ABOUT -->
+
+<section class="section container" id="about">
+
+  <p class="eyebrow">A QUICK INTRODUCTION</p>
+
+  <h2>
+    Curiosity into <span class="gradient">creation.</span>
+  </h2>
+
+  <p class="subtitle">
+    A student journey shaped by experimentation,
+    collaboration and continuous learning.
+  </p>
+
+  <div class="cards">
+
+    <article class="card">
+      <div class="card-icon">⌘</div>
+      <h3>What I Explore</h3>
+      <p>
+        Artificial Intelligence, Robotics, Electronics
+        and the technologies shaping tomorrow.
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="card-icon">⚙</div>
+      <h3>What I Build</h3>
+      <p>
+        Hands-on engineering projects, including
+        an Automatic Serving Robot.
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="card-icon">↗</div>
+      <h3>How I Grow</h3>
+      <p>
+        Through courses, practical challenges,
+        teamwork and sharing ideas.
+      </p>
+    </article>
+
+  </div>
+
+</section>
+
+<!-- MOTTO -->
+
+<section class="quote">
+  <h2>
+    "Dream big, learn continuously, create endlessly."
+  </h2>
+  <p>— Nithish Karthick K S</p>
+</section>
+
+<!-- SKILLS -->
+
+<section class="section container" id="skills">
+
+  <p class="eyebrow">MY CURRENT TOOLKIT</p>
+
+  <h2>
+    Skills I'm <span class="gradient">developing.</span>
+  </h2>
+
+  <p class="subtitle">
+    Technical knowledge and personal skills
+    I'm continuously developing.
+  </p>
+
+  <div class="skills">
+
+    <span class="skill">C Programming</span>
+    <span class="skill">Python</span>
+    <span class="skill">MATLAB</span>
+    <span class="skill">Git & GitHub</span>
+    <span class="skill">Communication</span>
+    <span class="skill">Teamwork</span>
+    <span class="skill">Leadership</span>
+    <span class="skill">Creativity</span>
+    <span class="skill">Critical Thinking</span>
+    <span class="skill">Public Speaking</span>
+    <span class="skill">Quick Learning</span>
+
+  </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section class="section container" id="projects">
+
+  <p class="eyebrow">SELECTED WORK</p>
+
+  <h2>
+    Projects & <span class="gradient">Experiments.</span>
+  </h2>
+
+  <article class="project">
+
+    <div class="project-art">
+      ⚙
+    </div>
+
+    <div>
+
+      <p class="eyebrow">ROBOTICS PROJECT</p>
+
+      <h3>Automatic Serving Robot</h3>
+
+      <p>
+        A hands-on project exploring robotics and
+        automated serving. More technical details,
+        components and outcomes will be added
+        when confirmed.
+      </p>
+
+      <div class="project-tags">
+        <span>Robotics</span>
+        <span>Automation</span>
+        <span>Project Expo</span>
+      </div>
+
+    </div>
+
+  </article>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="section container" id="contact">
+
+  <p class="eyebrow">GET IN TOUCH</p>
+
+  <h2>
+    Let's connect and <span class="gradient">create.</span>
+  </h2>
+
+  <p class="subtitle">
+    Open to learning, collaboration and meaningful
+    conversations about technology.
+  </p>
+
+  <div class="contact-box">
+
+    <div>
+      <h3>Have an idea? Let's talk.</h3>
+      <p>26ec204@kpriet.ac.in</p>
+    </div>
+
+    <a class="btn primary"
+       href="mailto:26ec204@kpriet.ac.in">
+      Send an Email ↗
+    </a>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="logo">
+    NK <span>NITHISH.DEV</span>
+  </div>
+
+  <p>Dream big. Learn continuously. Create endlessly.</p>
+
+  <p>
+    © <span id="year"></span> Nithish Karthick K S.
+    All rights reserved.
+  </p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const menuBtn = document.getElementById("menuBtn");
+const navigation = document.getElementById("navigation");
+
+menuBtn.addEventListener("click", function() {
+
+  const isOpen = navigation.classList.toggle("open");
+
+  menuBtn.setAttribute("aria-expanded", isOpen);
+
+  menuBtn.textContent = isOpen ? "✕" : "☰";
+
+});
+
+navigation.querySelectorAll("a").forEach(function(link) {
+
+  link.addEventListener("click", function() {
+
+    navigation.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.textContent = "☰";
+
+  });
+
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+</script>
 
 </body>
 </html>
